@@ -1,0 +1,40 @@
+
+data:
+  brats_root: "/path/to/brats2020/preprocessed"
+  rembrandt_root: "/path/to/rembrandt/preprocessed"
+  patch_size: [32, 32, 32]
+  patch_stride: [16, 16, 16]
+  num_workers: 4
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+
+model:
+  in_channels: 4
+  base_channels: 32
+  num_classes_cls: 3        # e.g., LGG / HGG / other
+  num_classes_seg: 4        # background + 3 tumor subregions
+  transformer_layers: 8
+  transformer_heads: 4
+  transformer_dim: 256
+  dropout: 0.1
+
+adaptation:
+  lambda_adv: 0.5
+  lambda_con: 0.1
+  lambda_cov: 0.1
+  contrastive_temperature: 0.2
+
+training:
+  batch_size: 16
+  max_epochs: 200
+  learning_rate: 1e-4
+  weight_decay: 1e-4
+  mixed_precision: true
+  patience: 30
+  device: "cuda"
+  output_dir: "./outputs"
+
+eval:
+  save_nii_predictions: false
+  num_eval_samples: 16
